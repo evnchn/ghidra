@@ -938,6 +938,7 @@ srcFSRk: sk6"["fsrk"]" is fsrk & sk6 {
 :SUBWFB srcREG, D		is op6=0x3b & srcREG & D & destREG {
 	val:1 = srcREG;
 	bor:1 = !$(C);
+	dc:1 = (val & 0xf) >= ((W & 0xf) + bor);
 
 	setSubtractFlags(val, W);
 	val = val - W;
@@ -946,6 +947,7 @@ srcFSRk: sk6"["fsrk"]" is fsrk & sk6 {
 	setSubtractFlags(val,bor);
 	# first subtraction could cause borrow
 	$(C) = $(C) & tb;   # borrow if C not set
+	$(DC) = dc;
 	val = val - bor;
 
 	setResultFlags(val);

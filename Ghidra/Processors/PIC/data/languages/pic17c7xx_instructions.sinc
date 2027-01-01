@@ -97,28 +97,27 @@ macro setAddFlags(op1,op2) {
 }
 
 macro setSubtractCOverflowFlag(op1,op2) {
-	local notC = ~(C & 1);
-	OV = sborrow(op1,notC) || sborrow(op2,op1 - notC);
+	local notC = (C & 1) == 0;
+	OV = sborrow(op1,notC) ^^ sborrow(op1 - notC,op2);
 }
 
 macro setSubtractCCarryFlag(op1,op2) {
-	local notC = ~(C & 1);
-	C = (op1 < notC) || (op2 < (op1 - notC));
+	# NOTE:  carry flag is SET if there is NO borrow
+	local notC = (C & 1) == 0;
+	C = (op1 >= notC) && ((op1 - notC) >= op2);
 }
 
 macro setSubtractCDigitCarryFlag(op1,op2) {
 	# op1 and op2 are assumed to be 8-bit values
-	local notDC = ~(DC & 1);
-	local tmp1 = op1 << 4;
-	local tmp2 = op2 << 4;
-	local tmp3 = (tmp1 - notDC) << 4;
-	DC = (tmp1 < notDC) || (tmp2 < tmp3);
+	local notC = (C & 1) == 0;
+	DC = (op1 & 0xf) >= ((op2 & 0xf) + notC);
 }
 
 macro setSubtractCFlags(op1,op2) {
-	setSubtractCCarryFlag(op1,op2);
+	# C is an input to all three and must be updated last
 	setSubtractCDigitCarryFlag(op1,op2);
 	setSubtractCOverflowFlag(op1,op2);
+	setSubtractCCarryFlag(op1,op2);
 }
 
 macro setSubtractFlags(op1,op2) {
@@ -855,7 +854,7 @@ bit: "#"b3		is b3											{ export *[const]:1 b3; }
 
 :SUBWFB srcFREG, D		is op7=0x01 & D & srcFREG & destREG		{
 	# 0000 001d ffff ffff
-	local notC = ~(C & 1);
+	local notC = (C & 1) == 0;
 	tmp:1 = srcFREG;
 	tmpW:1 = WREG;
 	setSubtractCFlags(tmp, tmpW); 
