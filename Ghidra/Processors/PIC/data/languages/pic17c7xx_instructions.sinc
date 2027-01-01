@@ -507,7 +507,7 @@ bit: "#"b3		is b3											{ export *[const]:1 b3; }
 	# 0011 1bbb ffff ffff
 	local bitmask = 1 << bit;
 	tmp:1 = srcFREG;
-	srcFREG = ~(tmp & bitmask) | (tmp & ~bitmask);
+	srcFREG = tmp ^ bitmask;
 }
 
 :CALL shortAddr			is op3=0x7 & shortAddr						{

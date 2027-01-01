@@ -1480,7 +1480,7 @@ A: "BANKED"			is a=1										{ }
 	#  0111 0101 1101 1000  ->	BTG REG0xD8, #0x2, 1	
 	local bitmask = 1 << bit;
 	tmp:1 = srcREG;
-	srcREG = ~(tmp & bitmask) | (tmp & ~bitmask);
+	srcREG = tmp ^ bitmask;
 }
 
 #
