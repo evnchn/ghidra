@@ -118,7 +118,7 @@ macro setResultFlags(result) {
 
 macro setAddCOverflowFlag(op1,op2) {
 	local tmpC = C & 1;
-	OV = scarry(op1,tmpC) || scarry(op2,op1 + tmpC);
+	OV = scarry(op1,tmpC) ^^ scarry(op2,op1 + tmpC);
 }
 
 macro setAddCCarryFlag(op1,op2) {
@@ -128,16 +128,15 @@ macro setAddCCarryFlag(op1,op2) {
 
 macro setAddCDigitCarryFlag(op1,op2) {
 	# op1 and op2 are assumed to be 8-bit values
-	local tmp1 = op1 << 4;
-	local tmp2 = op2 << 4;
-	local tmpDC = DC & 1;
-	DC = carry(tmp1,tmpDC) || carry(tmp2,tmp1 + tmpDC);
+	local tmpC = C & 1;
+	DC = ((op1 & 0xf) + (op2 & 0xf) + tmpC) > 0xf;
 }
 
 macro setAddCFlags(op1,op2) {
-	setAddCCarryFlag(op1,op2);
+	# C is an input to all three and must be updated last
 	setAddCDigitCarryFlag(op1,op2);
 	setAddCOverflowFlag(op1,op2);
+	setAddCCarryFlag(op1,op2);
 }
 
 macro setAddFlags(op1,op2) {
@@ -175,7 +174,7 @@ macro setSubtractFlags(op1,op2) {
 	# op1 and op2 are assumed to be 8-bit values
 	# NOTE:  carry flag is SET if there is NO borrow
 	C = (op1 >= op2);
-	DC = ((op1<<4) < (op2<<4));
+	DC = ((op1<<4) >= (op2<<4));
 	OV = sborrow(op1,op2);
 }
 
@@ -1098,10 +1097,12 @@ A: "BANKED"			is a=1										{ }
 	#  0110 1101 0000 0000  ->	NEGF REG0x0, 1
 	#  0110 1100 1101 1000  ->	NEGF STATUS, 0
 	#  0110 1101 1101 1000  ->	NEGF REG0xD8, 1
-	tmp:1 = -srcREG;
-	srcREG = tmp;
-	C = (tmp s> 0);
+	tmp:1 = srcREG;
+	C = (tmp == 0);
+	DC = ((tmp & 0xf) == 0);
 	OV = sborrow(0,tmp);
+	tmp = -tmp;
+	srcREG = tmp;
 	setResultFlags(tmp);
 }
 
