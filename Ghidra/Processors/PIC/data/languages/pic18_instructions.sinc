@@ -318,23 +318,20 @@ fREGLoc: freg		is a=0 & f8=0xdc & freg					{
 	export *[DATA]:1 addr; 
 }
 
-# Pre-increment w/WREG-Offset File Register access - PLUSW0
+# WREG-Offset File Register access (FSR is not changed) - PLUSW0
 fREGLoc: freg		is a=0 & f8=0xeb & freg					{ 
-	FSR0 = FSR0 + 1;
 	addr:2 = FSR0 + sext(WREG);
 	export *[DATA]:1 addr; 
 }
 
-# Pre-increment w/WREG-Offset File Register access - PLUSW1
+# WREG-Offset File Register access (FSR is not changed) - PLUSW1
 fREGLoc: freg		is a=0 & f8=0xe3 & freg					{
-	FSR1 = FSR1 + 1;
 	addr:2 = FSR1 + sext(WREG);
 	export *[DATA]:1 addr; 
 }
 
-# Pre-increment w/WREG-Offset File Register access - PLUSW2
+# WREG-Offset File Register access (FSR is not changed) - PLUSW2
 fREGLoc: freg		is a=0 & f8=0xdb & freg					{ 
-	FSR2 = FSR2 + 1;
 	addr:2 = FSR2 + sext(WREG);
 	export *[DATA]:1 addr; 
 }
@@ -431,42 +428,36 @@ dfLoc: freg		is a=0 & f8=0xdd & freg					{
 
 # Pre-increment File Register access - PREINC0
 dfLoc: freg		is a=0 & f8=0xec & freg					{ 
-	FSR0 = FSR0 + 1;
-	addr:2 = FSR0;
+	addr:2 = FSR0 + 1;
 	export *[DATA]:1 addr; 
 }
 
 # Pre-increment File Register access - PREINC1
 dfLoc: freg		is a=0 & f8=0xe4 & freg					{
-	FSR1 = FSR1 + 1;
-	addr:2 = FSR1;
+	addr:2 = FSR1 + 1;
 	export *[DATA]:1 addr; 
 }
 
 # Pre-increment File Register access - PREINC2
 dfLoc: freg		is a=0 & f8=0xdc & freg					{ 
-	FSR2 = FSR2 + 1;
-	addr:2 = FSR2;
+	addr:2 = FSR2 + 1;
 	export *[DATA]:1 addr; 
 }
 
-# Pre-increment w/WREG-Offset File Register access - PLUSW0
+# WREG-Offset File Register access (FSR is not changed) - PLUSW0
 dfLoc: freg		is a=0 & f8=0xeb & freg					{ 
-	FSR0 = FSR0 + 1;
 	addr:2 = FSR0 + sext(WREG);
 	export *[DATA]:1 addr; 
 }
 
-# Pre-increment w/WREG-Offset File Register access - PLUSW1
+# WREG-Offset File Register access (FSR is not changed) - PLUSW1
 dfLoc: freg		is a=0 & f8=0xe3 & freg					{
-	FSR1 = FSR1 + 1;
 	addr:2 = FSR1 + sext(WREG);
 	export *[DATA]:1 addr; 
 }
 
-# Pre-increment w/WREG-Offset File Register access - PLUSW2
+# WREG-Offset File Register access (FSR is not changed) - PLUSW2
 dfLoc: freg		is a=0 & f8=0xdb & freg					{ 
-	FSR2 = FSR2 + 1;
 	addr:2 = FSR2 + sext(WREG);
 	export *[DATA]:1 addr; 
 }
@@ -588,23 +579,20 @@ srcREG32: fsreg		is fs=0xfdc & fsreg					{
 	export *[DATA]:1 addr; 
 }
 
-# Pre-increment w/WREG-Offset File Register access - PLUSW0
+# WREG-Offset File Register access (FSR is not changed) - PLUSW0
 srcREG32: fsreg		is fs=0xfeb & fsreg					{ 
-	FSR0 = FSR0 + 1;
 	addr:2 = FSR0 + sext(WREG);
 	export *[DATA]:1 addr; 
 }
 
-# Pre-increment w/WREG-Offset File Register access - PLUSW1
+# WREG-Offset File Register access (FSR is not changed) - PLUSW1
 srcREG32: fsreg		is fs=0xfe3 & fsreg					{
-	FSR1 = FSR1 + 1;
 	addr:2 = FSR1 + sext(WREG);
 	export *[DATA]:1 addr; 
 }
 
-# Pre-increment w/WREG-Offset File Register access - PLUSW2
+# WREG-Offset File Register access (FSR is not changed) - PLUSW2
 srcREG32: fsreg		is fs=0xfdb & fsreg					{ 
-	FSR2 = FSR2 + 1;
 	addr:2 = FSR2 + sext(WREG);
 	export *[DATA]:1 addr; 
 }
@@ -721,23 +709,20 @@ destREG32: fdreg		is fd=0xfdc & fdreg					{
 	export *[DATA]:1 addr; 
 }
 
-# Pre-increment w/WREG-Offset File Register access - PLUSW0
+# WREG-Offset File Register access (FSR is not changed) - PLUSW0
 destREG32: fdreg		is fd=0xfeb & fdreg					{ 
-	FSR0 = FSR0 + 1;
 	addr:2 = FSR0 + sext(WREG);
 	export *[DATA]:1 addr; 
 }
 
-# Pre-increment w/WREG-Offset File Register access - PLUSW1
+# WREG-Offset File Register access (FSR is not changed) - PLUSW1
 destREG32: fdreg		is fd=0xfe3 & fdreg					{
-	FSR1 = FSR1 + 1;
 	addr:2 = FSR1 + sext(WREG);
 	export *[DATA]:1 addr; 
 }
 
-# Pre-increment w/WREG-Offset File Register access - PLUSW2
+# WREG-Offset File Register access (FSR is not changed) - PLUSW2
 destREG32: fdreg		is fd=0xfdb & fdreg					{ 
-	FSR2 = FSR2 + 1;
 	addr:2 = FSR2 + sext(WREG);
 	export *[DATA]:1 addr; 
 }
